@@ -1,0 +1,428 @@
+{
+  "site": {
+    "title": "Leonardo Matone",
+    "description": "Leonardo Matone: PhD student in computational social choice and AI Innovation Fellow at Tulane University.",
+    "lastUpdatedLabel": "Last updated",
+    "darkModeLabel": "Dark mode",
+    "lightModeLabel": "Light mode",
+    "//font": {
+      "family": "'Roboto Variable', Roboto, system-ui, sans-serif",
+      "stylesheet": ""
+    },
+    "font": {
+      "family": "'Source Serif 4 Variable', Georgia, 'Times New Roman', serif",
+      "stylesheet": ""
+    },
+    "//note": "Keys starting with // are comments. To switch fonts, swap the 'font' and '//font' blocks."
+  },
+  "profile": {
+    "name": "Leonardo Matone",
+    "photo": "iceland.jpeg",
+    "photoAlt": "Photo of Leonardo Matone",
+    "funFact": "I have been working for two years to perfect my chicken and andouille gumbo recipe; still learning, still cooking, still a northerner without a gumbo spoon.",
+    "flipHint": "click to flip back",
+    "roles": [
+      "PhD Student, AI Innovation Fellow"
+    ],
+    "department": "Department of Computer Science",
+    "institution": "Tulane University",
+    "advisor": {
+      "label": "Advisor",
+      "name": "Dr. Nicholas Mattei",
+      "href": "https://www.nickmattei.net"
+    },
+    "links": [
+      {
+        "icon": "email",
+        "text": "Email",
+        "label": "Copy email address",
+        "copy": "lmatone@tulane.edu"
+      },
+      {
+        "icon": "linkedin",
+        "text": "LinkedIn",
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/leonardo-matone"
+      },
+      {
+        "icon": "github",
+        "text": "v993",
+        "label": "GitHub",
+        "href": "https://github.com/v993"
+      }
+    ]
+  },
+  "contact": {
+    "copiedLabel": "Copied!",
+    "copyFailedLabel": "{value}",
+    "//sections": "Sidebar blocks under the buttons, in order. Each has a small-caps label and lines; 'inline' joins lines with dots; 'text' is a short paragraph; 'hidden' hides it.",
+    "sections": [
+      {
+        "label": "Office",
+        "values": [
+          {
+            "text": "Paul Hall 309"
+          },
+          {
+            "text": "Stanley Thomas Hall, New Orleans, LA 70118",
+            "href": "https://www.google.com/maps/place/Department+of+Computer+Science/@29.9364825,-90.1217565,18.59z/data=!4m15!1m8!3m7!1s0x8620a510802a656f:0xcf46e0bd900dd65b!2s6823+St+Charles+Ave,+New+Orleans,+LA+70118!3b1!8m2!3d29.940752!4d-90.1202541!16s%2Fg%2F11c3q20fhx!3m5!1s0x8620a50537e5a571:0xef3bbc8a0568d23!8m2!3d29.9370193!4d-90.1216107!16s%2Fg%2F12hkhthmw?entry=ttu&g_ep=EgoyMDI1MTAwMS4wIKXMDSoASAFQAw%3D%3D"
+          }
+        ]
+      },
+      {
+        "label": "Phone",
+        "values": [
+          {
+            "text": "(504) 865-5785",
+            "href": "tel:+15048655785"
+          }
+        ],
+        "hidden": true
+      },
+      {
+        "label": "Collaborate",
+        "text": "Open to new research collaborations, especially across domains.",
+        "values": [
+          {
+            "text": "Book a meeting →",
+            "href": "https://calendar.app.google/2VHD1sYD27pkuyvY9"
+          }
+        ]
+      }
+    ]
+  },
+  "about": {
+    "paragraphs": [
+      "Leonardo Matone is a PhD student and AI Innovation Fellow in the Computer Science department of Tulane University working under Dr. Nicholas Mattei.",
+      "Leonardo's PhD work focuses on mechanism design in computational social choice, specifically in preference aggregation (voting rules). He also works full time at Tulane as an applied machine learning engineer, contributing to several interdisciplinary research projects outside of computer science. These projects range from Density Functional Theory in physics to material property prediction in chemistry, commonly requiring domain-specific machine learning approaches and techniques.",
+      "Before beginning his PhD journey, Leonardo was a senior software developer at Healthfirst. He designed and implemented backend solutions using the AWS ecosystem for numerous user-facing applications serving 30k+ users. Before that, he earned dual bachelor's degrees in Computer Science and Political Science from Hunter College as a Thomas Hunter Scholar."
+    ],
+    "timeline": [
+      {
+        "date": "December 2026",
+        "text": "Presented our paper 'DeepVoting' at NeurIPS 2026!"
+      },
+      {
+        "date": "July 2026",
+        "text": "Part of the Tulane team selected for the Department of Energy's Genesis Mission, using physics-aware AI to discover next-generation superconductors."
+      },
+      {
+        "date": "August 2025",
+        "text": "Accepted the AI Innovation Fellowship at Tulane University."
+      },
+      {
+        "date": "January 2024",
+        "text": "Joined Dr. Nicholas Mattei's group as a Research Assistant in computational social choice."
+      }
+    ]
+  },
+  "research": {
+    "title": "Research",
+    "summary": "My primary area of research in my PhD is computational social choice. Through the AI Innovation Fellowship I also contribute my expertise in applied machine learning to interdisciplinary research at Tulane. I am always looking for a new research project, especially with overlaps in other domains!",
+    "//interests": [
+      "Computational Social Choice",
+      "NLP",
+      "Public Policy"
+    ],
+    "currentTitle": "Current Research",
+    "startedLabel": "{date}",
+    "current": [
+      {
+        "//field": "Physics",
+        "title": "AI-driven discovery of next-generation superconductors",
+        "started": "July 2026",
+        "status": "DOE Genesis Mission",
+        "summary": "A physics-aware AI workflow that learns from quantum-mechanical calculations and experimental measurements to identify promising superconducting and quantum materials, and to decide which calculations and experiments to run next. With Tulane Physics, Tulane Chemistry, and Oak Ridge National Laboratory",
+        "methods": ["Physics-aware machine learning", "Quantum-mechanical simulation", "Experiment-in-the-loop discovery"],
+        "links": [
+          { "label": "Tulane News", "href": "https://news.tulane.edu/pr/department-energys-genesis-mission-selects-tulane-team-using-ai-discover-next-generation" }
+        ]
+      }
+    ],
+    "publicationsTitle": "Publications",
+    "bibLabel": "bib",
+    "publications": [
+      {
+        "authors": "L. Matone, B. Abramowitz, B. Armstrong, A. Balakrishnan, N. Mattei",
+        "title": "DeepVoting: Learning and Improving Voting Rules with Fine-Tuning",
+        "venue": "NeurIPS 2026",
+        "year": "2026",
+        "links": [
+          {
+            "label": "NeurIPS",
+            "href": "https://neurips.cc/virtual/2026/loc/atlanta/poster/155301"
+          },
+          {
+            "label": "arXiv",
+            "href": "https://arxiv.org/abs/2408.13630"
+          }
+        ],
+        "bibtex": "@inproceedings{matone2026deepvoting,\n  title     = {DeepVoting: Learning and Improving Voting Rules with Fine-Tuning},\n  author    = {Matone, Leonardo and Abramowitz, Ben and Armstrong, Ben and Balakrishnan, Avinash and Mattei, Nicholas},\n  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},\n  year      = {2026},\n  eprint    = {2408.13630},\n  archivePrefix = {arXiv}\n}"
+      }
+    ]
+  },
+  "experience": {
+    "title": "Experience",
+    "positions": [
+      {
+        "title": "AI Innovation Fellowship",
+        "organization": "Tulane University",
+        "logo": "tulane.png",
+        "dates": "August 2025 - Present",
+        "summary": "Partner with campus researchers to prototype applied ML solutions, then productionize successful experiments for university-wide impact.",
+        "bullets": [
+          "Partner with researchers across domains translating problems into actionable AI/ML solutions.",
+          "Develop end-to-end from data ingestion to model development and analytics.",
+          "Create catered interpretability reports for research partners to explain and analyze model performance."
+        ],
+        "skills": [
+          "Applied ML",
+          "MLOps",
+          "Python",
+          "Research Strategy"
+        ]
+      },
+      {
+        "title": "Research Assistant",
+        "organization": "Tulane University",
+        "logo": "tulane.png",
+        "dates": "January 2024 - Present",
+        "summary": "Advance computational social choice research by designing reproducible experiments, modeling novel voting systems, and preparing peer-reviewed manuscripts.",
+        "bullets": [
+          "Designs/implements custom models/modules for niche tasks using PyTorch",
+          "Utilizes Slurm to manage and optimize network training on LSU’s HPC clusters",
+          "Contributes to research on voting rules, publishing to peer-reviewed journals"
+        ],
+        "skills": [
+          "PyTorch",
+          "Data Science",
+          "Slurm",
+          "Scientific Writing"
+        ]
+      },
+      {
+        "title": "Senior Backend Developer",
+        "organization": "Healthfirst",
+        "logo": "hf.png",
+        "dates": "June 2022 - August 2025",
+        "summary": "Led high-impact backend initiatives that powered member-facing health experiences, balancing reliability, performance, and rapid delivery.",
+        "bullets": [
+          "Developed RESTful APIs that served thousands of daily requests",
+          "Maintained relational databases and optimized query performance",
+          "Collaborated with cross-functional teams to ship new features"
+        ],
+        "skills": [
+          "Python",
+          "AWS",
+          "PostgreSQL",
+          "Microservices"
+        ]
+      }
+    ],
+    "earlier": [
+      {
+        "title": "Software Engineering Intern",
+        "organization": "Healthfirst",
+        "logo": "hf.png",
+        "dates": "June 2022 - September 2022",
+        "summary": "",
+        "bullets": [
+          "Built an NLP-powered call center dashboard with AWS Comprehend for Healthfirst representatives.",
+          "Designed solutions for app user experience using the Android SDK, deployed to thousands of members.",
+          "Collaborated across a team of 6 to design solutions to user-facing issues in mobile and web frameworks."
+        ],
+        "skills": [
+          "Kotlin",
+          "JavaScript",
+          "AWS Toolkit"
+        ]
+      },
+      {
+        "title": "Teaching Assistant / Lab Supervisor",
+        "organization": "Hunter College",
+        "logo": "hunter.png",
+        "dates": "September 2019 - July 2022",
+        "summary": "",
+        "bullets": [
+          "Taught and mentored students in Python programming, including NumPy, pandas, and matplotlib.",
+          "Supervised and coordinated lab sessions for introductory CS and Data Science courses.",
+          "Maintained and improved department GitHub repositories, enhancing course resource accessibility.",
+          "Advised professors on student learning challenges and contributed to curriculum refinement."
+        ],
+        "skills": [
+          "Python",
+          "C++"
+        ]
+      },
+      {
+        "title": "Autograder Developer",
+        "organization": "Hunter College, Department of Computer Science",
+        "logo": "hunter.png",
+        "dates": "July 2021 - December 2021",
+        "summary": "",
+        "bullets": [
+          "Automated grading pipelines using the Gradescope API, reducing manual grading hours significantly.",
+          "Built robust test scripts to ensure fairness across student submissions, handling edge cases.",
+          "Improved reproducibility and transparency of grading outcomes for large CS courses."
+        ],
+        "skills": [
+          "Python"
+        ]
+      },
+      {
+        "title": "Office Intern",
+        "organization": "New York State Assembly, Office of Assemblymember Yuh-Line Niou",
+        "logo": "",
+        "dates": "October 2020 - May 2021",
+        "summary": "",
+        "bullets": [
+          "Researched and authored reports on public policy issues in Assembly District 65.",
+          "Engaged in constituent services, data analysis, and casework.",
+          "Produced legislative briefings and presentations for district staff and community engagement."
+        ],
+        "skills": []
+      },
+      {
+        "title": "Assistant Note-Taker / Tutor",
+        "organization": "Hunter College, Office of Accessibility",
+        "logo": "hunter.png",
+        "dates": "February 2018 - December 2020",
+        "summary": "",
+        "bullets": [
+          "Provided tailored academic support for blind and visually impaired students.",
+          "Tutored students in advanced coursework (Calculus II, Computer Science).",
+          "Collaborated with multiple departments to ensure learning equity through adapted resources."
+        ],
+        "skills": []
+      },
+      {
+        "title": "Sacristan",
+        "organization": "Oratory Church of St. Boniface",
+        "logo": "",
+        "dates": "September 2018 - December 2020",
+        "summary": "",
+        "bullets": [
+          "Ensured consistent organization and preparation for parish services.",
+          "Performed weekly liturgical duties and assisted clergy in administrative and ceremonial tasks."
+        ],
+        "skills": []
+      },
+      {
+        "title": "Crewmember",
+        "organization": "Chipotle",
+        "logo": "",
+        "dates": "",
+        "summary": "",
+        "bullets": [],
+        "skills": []
+      }
+    ],
+    "loadMoreLabel": "Load more positions ({count})",
+    "showFewerLabel": "Show fewer positions"
+  },
+  "education": {
+    "title": "Education",
+    "schools": [
+      {
+        "institution": "Tulane University",
+        "location": "New Orleans, LA",
+        "logo": "tulane.png",
+        "dates": "2023 - Present",
+        "degrees": [
+          {
+            "title": "MS/PhD in Computer Science",
+            "highlights": [
+              "AI Innovation Fellowship: collaborates with interdisciplinary teams in ML",
+              "Research in computational social choice under Dr. Mattei",
+              "Graduate coursework covering advanced ML/AI"
+            ]
+          }
+        ],
+        "details": "Pursuing a PhD post-MS. I work full time, and study as a student part time. My personal research is in social choice, but by quantity I contribute to research in various scientific fields."
+      },
+      {
+        "institution": "Hunter College",
+        "location": "New York, NY",
+        "logo": "hunter.png",
+        "dates": "2018 - 2022",
+        "degrees": [
+          {
+            "title": "B.A. Computer Science + B.A. Political Science",
+            "highlights": [
+              "Magna cum laude",
+              "Thomas Hunter Scholar",
+              "Minor in Mathematics"
+            ]
+          }
+        ],
+        "details": "Explored the intersection of computer science and public policy as a double major. Worked part time as an Undergraduate Teaching Assistant. Also worked at Chipotle, where I learned to cook!"
+      },
+      {
+        "institution": "Hillcrest High School",
+        "location": "Queens, NY",
+        "logo": "",
+        "dates": "2014 - 2018",
+        "degrees": [
+          {
+            "title": "High School Diploma",
+            "highlights": [
+              "Model United Nations Undersecretary General",
+              "Writer for the Hillcrest Highlighter"
+            ]
+          }
+        ],
+        "details": ""
+      }
+    ]
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "A selection of publicly available personal builds. I mostly code in python, but I dabble in some (simple) frontend, and I have much love for C++.",
+    "githubUser": "v993",
+    "repos": [
+      {
+        "repo": "Representative-Polarity-US-House",
+        "image": "nom.png",
+        "imageFocus": "center",
+        "demo": true
+      },
+      {
+        "repo": "fairymandering",
+        "image": "gerry.png",
+        "imageFocus": "center",
+        "demo": false
+      },
+      {
+        "repo": "riddle",
+        "image": "gollum.png",
+        "imageFocus": "50% 8%",
+        "demo": true
+      },
+      {
+        "repo": "ASCII-Image-Conversion",
+        "image": "ascii.png",
+        "imageFocus": "center",
+        "demo": true
+      }
+    ],
+    "labels": {
+      "code": "code",
+      "demo": "demo",
+      "readme": "readme",
+      "hideReadme": "hide readme",
+      "syncing": "Syncing GitHub activity…",
+      "error": "GitHub summary is unavailable right now. Please check back soon.",
+      "descriptionFallback": "Repository description coming soon.",
+      "readmeLoading": "Loading README…",
+      "readmeError": "Unable to load the README right now. You can still open the repository on GitHub to view the documentation.",
+      "readmeEmpty": "This repository does not currently have a README.",
+      "stats": {
+        "repos": "public repos",
+        "stars": "stars",
+        "followers": "followers",
+        "forks": "forks",
+        "watchers": "watchers"
+      }
+    }
+  }
+}

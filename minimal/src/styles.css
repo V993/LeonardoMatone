@@ -1,0 +1,997 @@
+/* ---------- Theme ----------
+   Light: pale lavender paper with deep-violet ink.
+   Dark: deep aubergine with lavender-cream ink.
+   Neither mode uses pure black or white. --brand is the theme colour. */
+:root {
+  --bg: #f1eef6;
+  --surface: #f8f6fb;
+  --card: #e7e1f0;
+  --text: #2a2138;
+  --muted: #655a74;
+  --rule: #d6cde3;
+  --accent: #5b3d8f;
+  --panel: #ddd2ec;
+  --panel-text: #261c38;
+  --panel-muted: #5f5372;
+  --panel-rule: rgba(38, 28, 56, 0.16);
+  --panel-accent: #a8761c;
+  --button: #f2c14e;
+  --button-text: #241b33;
+  --logo-bg: #fcfbfe;
+  --brand: #5b3d8f;
+  --sky: #22708f;
+  --gold: #8c6412;
+  --rose: #9b3f6b;
+  --teal: #2e6b70;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #2a2140;
+    --surface: #33294c;
+    --card: #3a2f55;
+    --text: #ece6f3;
+    --muted: #b7abc8;
+    --rule: #4a3d66;
+    --accent: #c7b0ef;
+    --panel: #1f1832;
+    --panel-text: #ece6f3;
+    --panel-muted: rgba(236, 230, 243, 0.62);
+    --panel-rule: rgba(236, 230, 243, 0.14);
+    --panel-accent: #f2c14e;
+    --button: #f2c14e;
+    --button-text: #241b33;
+    --logo-bg: #ebe6f2;
+    --brand: #c7b0ef;
+    --sky: #86c6e0;
+    --gold: #e6bb5e;
+    --rose: #eba7c8;
+    --teal: #8cc4c8;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #2a2140;
+  --surface: #33294c;
+  --card: #3a2f55;
+  --text: #ece6f3;
+  --muted: #b7abc8;
+  --rule: #4a3d66;
+  --accent: #c7b0ef;
+  --panel: #1f1832;
+  --panel-text: #ece6f3;
+  --panel-muted: rgba(236, 230, 243, 0.62);
+  --panel-rule: rgba(236, 230, 243, 0.14);
+  --panel-accent: #f2c14e;
+  --button: #f2c14e;
+  --button-text: #241b33;
+  --logo-bg: #ebe6f2;
+  --brand: #c7b0ef;
+  --sky: #86c6e0;
+  --gold: #e6bb5e;
+  --rose: #eba7c8;
+  --teal: #8cc4c8;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body, Georgia, 'Times New Roman', serif);
+  font-size: 17px;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+p {
+  margin: 0 0 0.9em;
+}
+
+ul,
+ol {
+  margin: 0 0 0.9em;
+  padding-left: 1.2em;
+}
+
+li {
+  margin-bottom: 0.25em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.text-button {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: clamp(1rem, calc(5vh - 0.75rem), 2.5rem) 2rem clamp(1rem, 3vh, 2rem);
+  background: var(--panel);
+  color: var(--panel-text);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  scrollbar-width: thin;
+  scrollbar-color: var(--panel-rule) transparent;
+  display: flex;
+  flex-direction: column;
+  /* One fluid spacing unit for the whole sidebar: grows with window height. */
+  --side-gap: clamp(0.5rem, calc(4.5vh - 1.1rem), 2rem);
+}
+
+.sidebar a {
+  color: var(--panel-text);
+  text-decoration-color: var(--panel-accent);
+}
+
+.sidebar .text-button {
+  color: var(--panel-muted);
+}
+
+.main {
+  padding: 3rem clamp(2rem, 4vw, 4.5rem) 3rem;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto; /* centred in the area to the right of the sidebar */
+}
+
+/* Everything below the bio and timeline: a narrower column, centred in that area. */
+.main > .section:not(#about),
+.main > .footer {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+/* Per-section accent colors */
+#about { --sec: var(--brand); }
+#research { --sec: var(--sky); }
+#experience { --sec: var(--gold); }
+#education { --sec: var(--rose); }
+#projects { --sec: var(--teal); }
+
+/* ---------- Sidebar ---------- */
+.photo {
+  display: block;
+  align-self: center;
+  font: inherit;
+  /* Photo size tracks window height: ~110px at 680px tall, full width on tall screens. */
+  width: clamp(96px, calc(40vh - 160px), 100%);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  flex-shrink: 0;
+  margin-bottom: calc(var(--side-gap) * 0.8);
+}
+
+.photo-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.photo.is-flipped .photo-inner {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-inner {
+    transition: none;
+  }
+}
+
+.photo-front,
+.photo-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.photo-front {
+  object-fit: cover;
+  box-shadow: 0 0 0 4px var(--panel-rule);
+}
+
+.photo-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 16%;
+  background: #f6efdc;
+  color: #2a2a24;
+  text-align: center;
+  box-shadow: 0 0 0 4px var(--button);
+}
+
+.photo-fact {
+  font-style: italic;
+  font-size: clamp(0.68rem, 1.6vh, 0.85rem);
+  line-height: 1.4;
+}
+
+.photo-hint {
+  font-size: 0.68rem;
+  color: #6b6857;
+}
+
+.name {
+  font-size: clamp(1.5rem, 4vh, 1.9rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.6rem;
+}
+
+/* Title block: roles, then organisation, then advisor. One idea per line. */
+.title-block {
+  margin-bottom: var(--side-gap);
+  padding-bottom: var(--side-gap);
+  border-bottom: 1px solid var(--panel-rule);
+}
+
+.title-block p {
+  margin: 0;
+}
+
+.roles span,
+.org span {
+  display: block;
+}
+
+.roles {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.org {
+  margin-top: 0.45rem !important;
+  color: var(--panel-muted);
+  line-height: 1.4;
+}
+
+.advisor {
+  margin-top: 0.45rem !important;
+  color: var(--panel-muted);
+}
+
+.advisor-label {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  margin-right: 0.2rem;
+}
+
+/* Email / LinkedIn / GitHub: three equal rectangles spanning the sidebar width. */
+.icon-links {
+  margin-bottom: var(--side-gap);
+}
+
+.icon-links ul {
+  display: flex;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.icon-links li {
+  flex: 1 0 auto; /* grow to fill the row, never shrink below the label */
+  display: flex;
+  margin: 0;
+}
+
+.sidebar .icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  flex: 1;
+  height: 38px;
+  padding: 0 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--panel-rule);
+  background: transparent;
+  color: var(--panel-text);
+  font: inherit;
+  font-size: 0.8rem;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar .icon-button svg {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+}
+
+.sidebar .icon-button:hover {
+  background: var(--panel-rule);
+  border-color: var(--panel-accent);
+}
+
+.icon-status {
+  margin: 0.4rem 0 0;
+  overflow-wrap: anywhere;
+  font-size: 0.78rem;
+  color: var(--panel-muted);
+}
+
+/* Sidebar sections (Office, Collaborate…): stacked from the top, with spacing that
+   grows with the window height (tight on short screens, roomier on tall ones). */
+.side-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--side-gap);
+  padding-top: var(--side-gap);
+  border-top: 1px solid var(--panel-rule);
+}
+
+.side-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--panel-muted);
+}
+
+.side-text {
+  margin: 0 0 0.35rem;
+  line-height: 1.45;
+}
+
+.side-lines {
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.print-only {
+  display: none;
+}
+
+/* Pinned to the bottom of the sidebar: theme toggle left, last updated right. */
+.sidebar-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: 0.8rem;
+  font-size: 0.78rem;
+  color: var(--panel-muted);
+  text-align: left;
+}
+
+.sidebar-foot .text-button {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.sidebar-foot .text-button:hover {
+  color: var(--panel-text);
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  margin-bottom: 3.2rem;
+  scroll-margin-top: 2rem;
+}
+
+.section h2 {
+  font-size: 1.85rem;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  margin: 0 0 1.2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1.6rem 0 0.6rem;
+}
+
+.section a {
+  color: var(--sec, var(--accent));
+}
+
+/* A little breathing room above the bio and timeline. */
+#about.section {
+  padding-top: 3.25rem;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  /* A quiet card: lifted surface, hairline border, soft green-tinted shadow. */
+  padding: 2.25rem 2.5rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--brand) 8%, transparent),
+    0 12px 32px -18px color-mix(in srgb, var(--brand) 35%, transparent);
+}
+
+.about-grid .bio p:last-child {
+  margin-bottom: 0;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 1.1rem 1.3rem;
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+  border-left: 3px solid var(--brand);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.95rem;
+}
+
+.timeline li {
+  padding: 0.35rem 0;
+}
+
+.timeline .date {
+  display: block;
+  color: var(--brand);
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.date {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  font-size: 0.82rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  color: var(--sec);
+  background: color-mix(in srgb, var(--sec) 12%, transparent);
+}
+
+.pubs {
+  padding-left: 1.4em;
+}
+
+.pubs li {
+  margin-bottom: 0.7rem;
+}
+
+.pubs li::marker {
+  color: var(--sec);
+}
+
+.pub-title {
+  font-weight: 600;
+}
+
+.is-placeholder {
+  color: var(--muted);
+}
+
+.tag {
+  font-size: 0.8rem;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.bracket {
+  margin-right: 0.45rem;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.section .text-button {
+  color: var(--sec);
+}
+
+.bracket:hover {
+  text-decoration: underline;
+}
+
+.bibtex {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.8rem 1rem;
+  margin: 0.5rem 0 0;
+  overflow-x: auto;
+  color: var(--text);
+}
+
+/* Experience / education entries */
+.entry {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  margin-top: 0.15rem;
+  object-fit: contain;
+  border-radius: 50%;
+  background: var(--logo-bg);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+span.logo {
+  background: color-mix(in srgb, var(--sec) 14%, transparent);
+  box-shadow: none;
+}
+
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+  margin-bottom: 0.3rem;
+}
+
+.entry li::marker {
+  color: var(--text);
+}
+
+.degree {
+  font-style: italic;
+  color: var(--sec);
+  margin-bottom: 0.4rem;
+}
+
+.earlier.is-collapsed {
+  display: none;
+}
+
+.earlier .entry {
+  margin-bottom: 1.2rem;
+}
+
+.section .load-more {
+  font-size: 0.92rem;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--sec) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sec) 8%, transparent);
+}
+
+.section .load-more:hover {
+  text-decoration: none;
+  background: color-mix(in srgb, var(--sec) 16%, transparent);
+}
+
+/* Projects */
+.projects {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.project {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--sec);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project:has(.card-main:hover),
+.project:has(.card-link:focus-visible) {
+  border-color: color-mix(in srgb, var(--sec) 55%, var(--rule));
+  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--sec) 60%, transparent);
+}
+
+.project.is-open {
+  grid-column: 1 / -1;
+}
+
+/* Expanded card: image beside the text so it doesn't balloon to full width. */
+.project.is-open .card-main {
+  flex-direction: row;
+}
+
+.project.is-open .project-image {
+  flex: 0 0 min(40%, 380px);
+  border-bottom: 0;
+  border-right: 1px solid var(--rule);
+}
+
+@media (max-width: 860px) {
+  .project.is-open .card-main {
+    flex-direction: column;
+  }
+
+  .project.is-open .project-image {
+    flex: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+/* The whole card is clickable: the title link's ::after covers .card-main. */
+.card-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.section .card-link {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.card-main:hover .card-link {
+  text-decoration: underline;
+}
+
+.project-links a,
+.project-links button {
+  position: relative;
+  z-index: 2;
+}
+
+.project-image {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--sec) 10%, var(--card));
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* crop to fill; focus point comes from content.json */
+  transition: transform 0.3s ease;
+}
+
+.card-main:hover .project-image img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-image img {
+    transition: none;
+  }
+}
+
+.project-body {
+  padding: 0.9rem 1.1rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-desc {
+  flex: 1;
+}
+
+.lang-dot {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+  vertical-align: 0.05em;
+}
+
+.project-links {
+  margin-bottom: 0.4rem;
+}
+
+.readme {
+  font-size: 0.92rem;
+  border-top: 1px solid var(--rule);
+  padding: 0.6rem 1.1rem 1rem;
+  overflow-x: auto;
+}
+
+.readme h1,
+.readme h2,
+.readme h3 {
+  font-size: 1rem;
+  font-variant: normal;
+  letter-spacing: 0;
+  border: 0;
+  margin: 1rem 0 0.4rem;
+  padding: 0;
+}
+
+.readme h1::before,
+.readme h2::before {
+  display: none;
+}
+
+.readme img {
+  max-width: 100%;
+  height: auto;
+}
+
+.readme pre,
+.readme code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.readme pre {
+  background: var(--card);
+  padding: 0.7rem 0.9rem;
+  overflow-x: auto;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.8rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.bits {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--brand);
+  opacity: 0.45;
+  margin-bottom: 0.6rem;
+  user-select: none;
+}
+
+/* ---------- Mobile: stack, nothing sticky ---------- */
+@media (max-width: 860px) {
+  #about.section {
+    padding-top: 0;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding: 2rem 1.25rem 0.5rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .photo {
+    width: 180px;
+  }
+
+
+  .main {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
+  .entry-head {
+    flex-direction: column;
+    gap: 0;
+  }
+
+}
+
+/* ---------- Print: a clean one-column CV ---------- */
+@media print {
+  .about-grid {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+
+  #about.section {
+    padding-top: 0;
+  }
+
+  /* Selectors match the specificity of the dark-theme rules so paper is always white. */
+  :root:not([data-print]),
+  :root[data-theme='dark'],
+  :root[data-theme='light'] {
+    --brand: #333;
+    --sky: #333;
+    --gold: #333;
+    --rose: #333;
+    --teal: #333;
+    --bg: #fff;
+    --text: #000;
+    --muted: #444;
+    --rule: #bbb;
+    --accent: #000;
+    --card: #fff;
+    --surface: #fff;
+    --panel: #fff;
+    --panel-text: #000;
+    --panel-muted: #444;
+    --panel-rule: #bbb;
+  }
+
+  body {
+    font-size: 10.5pt;
+  }
+
+  .layout {
+    display: block;
+    padding: 0;
+    max-width: none;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 0;
+  }
+
+  .project-image {
+    display: none;
+  }
+
+  .photo,
+  .sidebar-foot,
+  .icon-links ul,
+  .icon-status,
+  .text-button.bracket,
+  .project-links,
+  .bits,
+  .is-placeholder {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+    margin: 0;
+  }
+
+  .main {
+    max-width: none;
+    padding: 1rem 0 0;
+  }
+
+  .main > .section:not(#about),
+  .main > .footer {
+    max-width: none;
+  }
+
+  .section {
+    margin-bottom: 1.4rem;
+  }
+
+  .entry {
+    break-inside: avoid;
+  }
+
+  .earlier.is-collapsed {
+    display: block;
+  }
+
+  .section .load-more {
+    display: none;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
