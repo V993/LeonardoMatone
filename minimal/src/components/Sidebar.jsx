@@ -60,7 +60,7 @@ function IconLinks() {
                   {inner}
                 </button>
               ) : (
-                <a className="icon-button" href={l.href} aria-label={l.label} title={l.href}>
+                <a className="icon-button" href={l.href} download={l.download} aria-label={l.label} title={l.download ? l.label : l.href}>
                   {inner}
                 </a>
               )}
@@ -72,7 +72,7 @@ function IconLinks() {
       {failed ? <p className="icon-status">{failed}</p> : null}
       {/* Icons don't print, so list the addresses as text on paper. */}
       <p className="print-only">
-        {profile.links.map((l) => (l.copy ?? l.href).replace(/^mailto:|^https?:\/\/(www\.)?/g, '')).join(' · ')}
+        {profile.links.filter((l) => !l.download).map((l) => (l.copy ?? l.href).replace(/^mailto:|^https?:\/\/(www\.)?/g, '')).join(' · ')}
       </p>
     </div>
   );

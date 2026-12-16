@@ -23,7 +23,7 @@ No code changes are needed.
 | Section | What it controls |
 |---|---|
 | `site` | Browser tab title, search description, font, "last updated" and dark/light toggle labels |
-| `profile` | Sidebar: photo, fun fact on its back, name, `roles`, department, institution, advisor, and the button `links` (`icon` is `email`, `linkedin` or `github`; `text` is the button label; `copy` copies text instead of opening a link) |
+| `profile` | Sidebar: photo, fun fact on its back, name, `roles`, department, institution, advisor, and the button `links` (`icon` is `email`, `linkedin`, `github` or `resume`; `text` is the button label; `copy` copies text instead of opening a link; `download` saves the file under that name instead of opening it, for files in `minimal/public/` such as the resume PDF) |
 | `contact` | `sections`: the sidebar blocks under the buttons, in order (Interests, Office, Collaborate…). Each has a `label`, optional `text`, and `values` (lines, each optionally a link); `inline: true` joins lines with dots. Also the "Copied!" message |
 | `about` | Opening biography paragraphs and the dated list beside them |
 | `research` | Summary, interest tags, `publications` (with optional links and BibTeX), and `current` research: field, title, `started`, status, summary, methods |

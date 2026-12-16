@@ -49,6 +49,13 @@
         "text": "v993",
         "label": "GitHub",
         "href": "https://github.com/v993"
+      },
+      {
+        "icon": "resume",
+        "text": "Resume",
+        "label": "Download resume (PDF)",
+        "href": "./Leonardo_Matone_Resume.pdf",
+        "download": "Leonardo_Matone_Resume.pdf"
       }
     ]
   },
