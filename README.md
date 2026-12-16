@@ -1,3 +1,5 @@
+> **The live site is built from [`minimal/`](minimal/README.md).** See `minimal/README.md` to run and deploy it. The Create React App below is the old version and is no longer deployed.
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

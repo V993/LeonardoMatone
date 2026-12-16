@@ -94,8 +94,8 @@
   "about": {
     "paragraphs": [
       "Leonardo Matone is a PhD student and AI Innovation Fellow in the Computer Science department of Tulane University working under Dr. Nicholas Mattei.",
-      "Leonardo's PhD work focuses on mechanism design in computational social choice, specifically in preference aggregation (voting rules). He also works full time at Tulane as an applied machine learning engineer, contributing to several interdisciplinary research projects outside of computer science. These projects range from Density Functional Theory in physics to material property prediction in chemistry, commonly requiring domain-specific machine learning approaches and techniques.",
-      "Before beginning his PhD journey, Leonardo was a senior software developer at Healthfirst. He designed and implemented backend solutions using the AWS ecosystem for numerous user-facing applications serving 30k+ users. Before that, he earned dual bachelor's degrees in Computer Science and Political Science from Hunter College as a Thomas Hunter Scholar."
+      "Leonardo's PhD work focuses on mechanism design in computational social choice, specifically in preference aggregation (voting rules); recently, our paper on learning voting rules appeared in the NeurIPS 2026 main conference. He also works full time at Tulane as an applied machine learning researcher, embedded within chemistry, physics, and Earth science teams to accelerate research by curating datasets, training models, and managing large-scale computations on HPC clusters. These projects range from AI-driven superconductor discovery for the Department of Energy's Genesis Mission to materials property prediction in chemistry, and run at supercomputer scale.",
+      "Before beginning his PhD journey, Leonardo spent three years as a software engineer at Healthfirst, where he was promoted to senior. He built backend solutions on AWS for user-facing applications, including, from scratch, the backend that let 30k+ members earn rewards for preventative care. Before that, he earned dual bachelor's degrees in Computer Science and Political Science from Hunter College, magna cum laude, as a Thomas Hunter Scholar."
     ],
     "timeline": [
       {
@@ -107,9 +107,19 @@
         "text": "Part of the Tulane team selected for the Department of Energy's Genesis Mission, using physics-aware AI to discover next-generation superconductors."
       },
       {
+        "date": "March 2026",
+        "text": "Gave a talk on DeepVoting at Scientific Computing Around Louisiana (SCALA) 2026 at LSU."
+      },
+      {
         "date": "August 2025",
         "text": "Accepted the AI Innovation Fellowship at Tulane University."
       },
+      {
+        "date": "September 2024",
+        "text": "Gave the departmental talk '0 to LONI: Getting Started with HPC' at Tulane."
+      }
+    ],
+    "old_timeline": [
       {
         "date": "January 2024",
         "text": "Joined Dr. Nicholas Mattei's group as a Research Assistant in computational social choice."
@@ -118,7 +128,7 @@
   },
   "research": {
     "title": "Research",
-    "summary": "My primary area of research in my PhD is computational social choice. Through the AI Innovation Fellowship I also contribute my expertise in applied machine learning to interdisciplinary research at Tulane. I am always looking for a new research project, especially with overlaps in other domains!",
+    "summary": "My primary area of research in my PhD is computational social choice. Through the AI Innovation Fellowship I also contribute to interdisciplinary research at Tulane as an AI/ML researcher. I am always looking for a new research project, especially with overlaps in other domains!",
     "//interests": [
       "Computational Social Choice",
       "NLP",
@@ -131,12 +141,26 @@
         "//field": "Physics",
         "title": "AI-driven discovery of next-generation superconductors",
         "started": "July 2026",
-        "status": "DOE Genesis Mission",
-        "summary": "A physics-aware AI workflow that learns from quantum-mechanical calculations and experimental measurements to identify promising superconducting and quantum materials, and to decide which calculations and experiments to run next. With Tulane Physics, Tulane Chemistry, and Oak Ridge National Laboratory",
-        "methods": ["Physics-aware machine learning", "Quantum-mechanical simulation", "Experiment-in-the-loop discovery"],
+        "status": "DOE Genesis Mission; manuscript in preparation",
+        "summary": "A physics-aware AI workflow that learns from quantum-mechanical calculations and experimental measurements to identify promising superconducting and quantum materials, and to decide which calculations and experiments to run next. As lead machine learning developer on Tulane's team, I built the full pipeline, from curating about 8K labeled compounds to screening about 1.2M crystal structures, and distribute quantum-mechanical simulations across up to 512 Aurora nodes. With Tulane Physics, Tulane Chemistry, and Oak Ridge National Laboratory",
+        "methods": ["Physics-aware machine learning", "Graph neural networks", "Density functional theory", "Exascale computing"],
         "links": [
           { "label": "Tulane News", "href": "https://news.tulane.edu/pr/department-energys-genesis-mission-selects-tulane-team-using-ai-discover-next-generation" }
         ]
+      },
+      {
+        "//field": "Chemistry",
+        "title": "Materials property prediction with chemical foundation models",
+        "status": "Manuscript in preparation; experimental validation in progress",
+        "summary": "A classifier built from chemical foundation models that predicts a structural property of molecular materials, trained on about 460K compounds curated with chemistry experts. It reaches 0.61 precision on a minority class of about 10% of the data, about 6x the base rate and 30% above the best baseline; chemistry partners are testing its top predictions in the lab",
+        "methods": ["Chemical foundation models", "Transformers", "10-fold cross-validation"]
+      },
+      {
+        "//field": "Quantum chemistry",
+        "title": "Physics-informed neural networks for electronic structure",
+        "status": "Paper planned",
+        "summary": "Networks that learn a fundamental quantity in electronic structure theory, with loss functions, topologies, and constraints designed so that predictions satisfy known physical rules by construction",
+        "methods": ["Physics-informed neural networks", "Custom loss design", "Constrained architectures"]
       }
     ],
     "publicationsTitle": "Publications",
@@ -165,55 +189,65 @@
     "title": "Experience",
     "positions": [
       {
-        "title": "AI Innovation Fellowship",
+        "title": "AI Innovation Fellow",
         "organization": "Tulane University",
         "logo": "tulane.png",
         "dates": "August 2025 - Present",
-        "summary": "Partner with campus researchers to prototype applied ML solutions, then productionize successful experiments for university-wide impact.",
+        "summary": "Embed with chemistry, physics, and Earth science teams as their machine learning engineer, much like a forward-deployed engineer for research: turning open research questions into curated datasets, trained models, and large-scale computations, then taking successful prototypes into production.",
         "bullets": [
-          "Partner with researchers across domains translating problems into actionable AI/ML solutions.",
-          "Develop end-to-end from data ingestion to model development and analytics.",
-          "Create catered interpretability reports for research partners to explain and analyze model performance."
-        ],
-        "skills": [
-          "Applied ML",
-          "MLOps",
-          "Python",
-          "Research Strategy"
-        ]
-      },
-      {
-        "title": "Research Assistant",
-        "organization": "Tulane University",
-        "logo": "tulane.png",
-        "dates": "January 2024 - Present",
-        "summary": "Advance computational social choice research by designing reproducible experiments, modeling novel voting systems, and preparing peer-reviewed manuscripts.",
-        "bullets": [
-          "Designs/implements custom models/modules for niche tasks using PyTorch",
-          "Utilizes Slurm to manage and optimize network training on LSU’s HPC clusters",
-          "Contributes to research on voting rules, publishing to peer-reviewed journals"
+          "Lead machine learning developer on Tulane's DOE Genesis Mission team for superconductor discovery, from data curation to screening about 1.2M crystal structures.",
+          "Ran about 41,000 node-hours and 131,000 GPU-hours across Aurora and LONI, including Genesis production workloads on the exascale Aurora scaling to 512 nodes and 3,072 GPUs.",
+          "Ran 7,000+ Slurm jobs on LONI QB4 in one year (about 1.1M CPU core-hours), and built and profiled distributed training workflows with PyTorch DDP.",
+          "Built an open-source job and data-transfer client that standardizes Aurora job submission for the Genesis team.",
+          "Built models for materials property prediction, physics-informed quantum chemistry, climate signal reconstruction, and diagnostic prediction from ultrasound imaging.",
+          "Built an internally hosted LLM pipeline that screens about 10K university research proposals for commercialization and IP potential.",
+          "Trained 15–20 people to use HPC systems, wrote the university's missing HPC documentation, and provide scheduler administration and user support."
         ],
         "skills": [
           "PyTorch",
-          "Data Science",
+          "HPC (Slurm, PBS)",
+          "PyTorch DDP",
+          "Graph Neural Networks",
+          "Foundation Models",
+          "Applied ML"
+        ]
+      },
+      {
+        "title": "Research Assistant, Computational Social Choice",
+        "organization": "Tulane University",
+        "logo": "tulane.png",
+        "dates": "January 2024 - August 2025",
+        "summary": "Designed reproducible experiments, modeled novel voting systems, and prepared manuscripts for peer-reviewed venues, leading to a first-author NeurIPS 2026 paper. This research continues as part of my PhD.",
+        "bullets": [
+          "Developed neural networks that learn existing voting rules more accurately than earlier approaches, with about an order of magnitude fewer parameters.",
+          "Designed loss functions that encode fairness-style axioms, and used transfer learning to add those properties to existing rules while preserving most of their original behavior.",
+          "Produced rules closer to the limits set by impossibility theorems than earlier machine learning or theoretical work.",
+          "Used Slurm to manage and optimize neural network training on Louisiana HPC clusters."
+        ],
+        "skills": [
+          "PyTorch",
+          "Transfer Learning",
           "Slurm",
           "Scientific Writing"
         ]
       },
       {
-        "title": "Senior Backend Developer",
+        "title": "Senior Software Engineer",
         "organization": "Healthfirst",
         "logo": "hf.png",
-        "dates": "June 2022 - August 2025",
-        "summary": "Led high-impact backend initiatives that powered member-facing health experiences, balancing reliability, performance, and rapid delivery.",
+        "dates": "September 2022 - August 2025",
+        "summary": "Joined as a Software Engineer in September 2022 and was promoted to Senior Software Engineer in December 2024.",
         "bullets": [
-          "Developed RESTful APIs that served thousands of daily requests",
-          "Maintained relational databases and optimized query performance",
-          "Collaborated with cross-functional teams to ship new features"
+          "Built from scratch the backend that enabled 30k+ users to earn rewards for preventative care.",
+          "Created the team's development toolkit, enabling quick debugging of issues that previously required a lengthy deployment to upper environments.",
+          "Developed scalable RESTful APIs in Python and AWS that served thousands of daily requests.",
+          "Integrated inconsistent, non-standardized data sources from different hospitals for accurate health tracking.",
+          "Managed member data with AWS S3 and DynamoDB, maintained relational databases, and optimized query performance."
         ],
         "skills": [
           "Python",
           "AWS",
+          "DynamoDB",
           "PostgreSQL",
           "Microservices"
         ]
@@ -221,19 +255,20 @@
     ],
     "earlier": [
       {
-        "title": "Software Engineering Intern",
+        "title": "Application Development Intern",
         "organization": "Healthfirst",
         "logo": "hf.png",
-        "dates": "June 2022 - September 2022",
+        "dates": "June 2022 - August 2022",
         "summary": "",
         "bullets": [
-          "Built an NLP-powered call center dashboard with AWS Comprehend for Healthfirst representatives.",
-          "Designed solutions for app user experience using the Android SDK, deployed to thousands of members.",
-          "Collaborated across a team of 6 to design solutions to user-facing issues in mobile and web frameworks."
+          "Built an NLP-powered call center dashboard for Healthfirst representatives using React and AWS Comprehend.",
+          "Designed app user experience solutions with the Android SDK, deployed to thousands of members.",
+          "Collaborated on a team of 6 to resolve user-facing issues in mobile and web frameworks."
         ],
         "skills": [
           "Kotlin",
           "JavaScript",
+          "React",
           "AWS Toolkit"
         ]
       },
@@ -283,7 +318,7 @@
         "skills": []
       },
       {
-        "title": "Assistant Note-Taker / Tutor",
+        "title": "Tutor / Assistant Note-Taker",
         "organization": "Hunter College, Office of Accessibility",
         "logo": "hunter.png",
         "dates": "February 2018 - December 2020",
@@ -313,7 +348,9 @@
         "logo": "",
         "dates": "",
         "summary": "",
-        "bullets": [],
+        "bullets": [
+          "Worked part-time while attending Hunter College, and learned to cook."
+        ],
         "skills": []
       }
     ],
@@ -330,15 +367,22 @@
         "dates": "2023 - Present",
         "degrees": [
           {
-            "title": "MS/PhD in Computer Science",
+            "title": "PhD in Computer Science (expected May 2028)",
             "highlights": [
-              "AI Innovation Fellowship: collaborates with interdisciplinary teams in ML",
-              "Research in computational social choice under Dr. Mattei",
-              "Graduate coursework covering advanced ML/AI"
+              "Dissertation area: computational social choice (mechanism design and voting rules), advised by Dr. Nicholas Mattei",
+              "AI Innovation Fellowship: applied machine learning with interdisciplinary research teams",
+              "GSSA Representative for the Department of Computer Science"
+            ]
+          },
+          {
+            "title": "Master of Computer Science",
+            "highlights": [
+              "GPA: 3.875 / 4.0",
+              "Coursework in data science, NLP, statistics, and machine learning"
             ]
           }
         ],
-        "details": "Pursuing a PhD post-MS. I work full time, and study as a student part time. My personal research is in social choice, but by quantity I contribute to research in various scientific fields."
+        "details": "Pursuing a PhD post-MS, part time since August 2023 alongside full-time work. My personal research is in social choice, but by quantity I contribute to research in various scientific fields."
       },
       {
         "institution": "Hunter College",
@@ -349,8 +393,8 @@
           {
             "title": "B.A. Computer Science + B.A. Political Science",
             "highlights": [
-              "Magna cum laude",
-              "Thomas Hunter Scholar",
+              "Magna cum laude, GPA: 3.792 / 4.0",
+              "Thomas Hunter Scholar, Roosevelt Scholar, Women's Public Service Fellow, Dean's List",
               "Minor in Mathematics"
             ]
           }
